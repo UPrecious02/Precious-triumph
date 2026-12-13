@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+const path = Astro.url.pathname;
+const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+---
+
+<nav class="nav" aria-label="Main" data-nav transition:persist>
+  <div class="nav__pill">
+    <a class="nav__logo" href="/" aria-label={`${site.name}, home`}>
+      <img src="/img/logo.png" alt="" width="44" height="44" />
+    </a>
+    <a class="nav__link" href="/work/" aria-current={current('/work')}>Work</a>
+    <a class="nav__link" href="/about/" aria-current={current('/about')}>About</a>
+    <a class="nav__link nav__link--wide" href={site.studioHref}>Studio</a>
+    <a class="btn btn--solid nav__cta" href="#contact">Start a project</a>
+  </div>
+</nav>

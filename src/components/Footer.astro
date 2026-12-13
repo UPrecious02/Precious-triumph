@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer" id="foot">
+  <div class="wrap footer__cols">
+    <div class="footer__brand">
+      <a class="brand" href="/">
+        <img src="/img/logo.png" alt="" width="44" height="44" />
+        <span class="footer__name">{site.name}</span>
+      </a>
+      <p>Web developer in {site.location}. Founder of <a href={site.studioHref}><strong>{site.studio}</strong></a>.</p>
+    </div>
+    <div class="footer__col">
+      <p class="mono mono--sm">Pages</p>
+      <a href="/work/">Work</a>
+      <a href="/about/">About</a>
+      <a href={site.studioHref}>{site.studio}</a>
+      <a href="#contact">Start a project</a>
+    </div>
+    <div class="footer__col">
+      <p class="mono mono--sm">Contact</p>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.whatsapp}>WhatsApp</a>
+    </div>
+    <div class="footer__col">
+      <p class="mono mono--sm">Elsewhere</p>
+      {site.social.map((s) => <a href={s.href}>{s.label}</a>)}
+    </div>
+  </div>
+  <div class="wrap footer__bar">
+    <span>© {year} {site.name}</span>
+    <span>{site.url}</span>
+  </div>
+</footer>

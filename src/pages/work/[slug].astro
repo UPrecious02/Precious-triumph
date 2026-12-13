@@ -1,0 +1,129 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import '../../styles/work.css';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((p, i) => ({
+    params: { slug: p.id },
+    props: { project: p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const p = project.data;
+const slug = project.id;
+const glow = `--glow:${p.glow}`;
+const steps = [
+  { n: '01', title: 'The brief' },
+  { n: '02', title: 'What I built' },
+  { n: '03', title: 'The result' },
+];
+---
+
+<Base title={p.title} description={p.line}>
+  <article class="case">
+    <header class="wrap case__head">
+      <a class="link" href="/work/">All work</a>
+      <h1 class="case__title" data-reveal>{p.headline}</h1>
+      <dl class="case__facts" data-reveal style="--i:1">
+        <div><dt>Client</dt><dd>{p.client}</dd></div>
+        <div><dt>Industry</dt><dd>{p.industry}</dd></div>
+        <div><dt>Platform</dt><dd>{p.platform}</dd></div>
+        <div><dt>Year</dt><dd>{p.year}</dd></div>
+        <div><dt>Live site</dt><dd><a href={p.url}>{p.domain}</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="wrap case__hero" data-reveal>
+      <img src={`/img/work/${slug}-cover.jpg`} alt={`${p.title} website on desktop and mobile`} width="1600" height="1000" transition:name={`cover-${slug}`} />
+    </div>
+
+    <section class="wrap case__how">
+      <h2 data-reveal>How it went</h2>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <h3><span class="mono">{steps[0].n}</span>{steps[0].title}</h3>
+          <p class="step__lead">{p.brief}</p>
+        </div>
+        <div class="step" data-reveal>
+          <h3><span class="mono">{steps[1].n}</span>{steps[1].title}</h3>
+          <div class="step__body">
+            <p class="step__intro">{p.builtLead}</p>
+            {
+              p.built.length > 0 && (
+                <ul class="built" role="list">
+                  {p.built.map((b) => (
+                    <li>
+                      <strong>{b.title}</strong>
+                      <span>{b.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <h3><span class="mono">{steps[2].n}</span>{steps[2].title}</h3>
+          <p class="muted step__text">{p.result}</p>
+        </div>
+        <ul class="tags" role="list" data-reveal>
+          {p.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    {
+      p.screens ? (
+        <section class="wrap shots" style={glow}>
+          <figure class="shot shot--wide" data-reveal>
+            <figcaption class="mono mono--sm"><span>01</span><b>Home page, desktop</b></figcaption>
+            <div class="frame"><i /><img src={p.screens.desktop} alt={`${p.title} home page`} width="1424" height="880" loading="lazy" /></div>
+          </figure>
+          <div class="shots__rest">
+          <figure class="shot shot--phone" data-reveal style="--i:1">
+            <figcaption class="mono mono--sm"><span>02</span><b>On a phone</b></figcaption>
+            <div class="shot__center"><div class="device"><img src={p.screens.phone} alt="The home page on a phone" width="390" height="844" loading="lazy" /></div></div>
+          </figure>
+          {p.screens.details.map((d, i) => (
+            <figure class="shot shot--small" data-reveal style={`--i:${i}`}>
+              <figcaption class="mono mono--sm"><span>{String(i + 3).padStart(2, '0')}</span><b>{d.label}</b></figcaption>
+              <div class="frame frame--sm"><i /><img src={d.src} alt={d.alt} width="1424" height="880" loading="lazy" /></div>
+            </figure>
+          ))}
+          </div>
+        </section>
+      ) : (
+        <section class="wrap shots shots--single" data-reveal>
+          <img src={`/img/work/${slug}-inside.jpg`} alt={`Inner pages of the ${p.title} website`} width="1600" height="1000" loading="lazy" />
+        </section>
+      )
+    }
+
+    {
+      p.quote && (
+        <section class="wrap">
+          <figure class="quote" data-reveal>
+            <blockquote>“{p.quote.text}”</blockquote>
+            <figcaption>
+              {p.quote.name}
+              {p.quote.videoHref && <a class="link" href={p.quote.videoHref}>Watch her video</a>}
+            </figcaption>
+          </figure>
+        </section>
+      )
+    }
+
+    <section class="section">
+      <div class="wrap next">
+        <a class="next__link" href={`/work/${next.id}/`} data-reveal>
+          <span>Next project</span>
+          <span class="display next__name">{next.data.title}</span>
+        </a>
+        <a class="btn btn--solid" href="#contact" data-reveal style="--i:1">Start a project</a>
+      </div>
+    </section>
+  </article>
+</Base>

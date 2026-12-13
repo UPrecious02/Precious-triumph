@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+interface Props {
+  overlay?: boolean;
+  showName?: boolean;
+}
+const { overlay = false, showName = false } = Astro.props;
+---
+
+<header class:list={['header', { 'header--overlay': overlay }]}>
+  <div class="wrap header__row">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <img src="/img/logo.png" alt="" width="40" height="40" />
+      {showName && <span>{site.name}</span>}
+    </a>
+    <span class="mono">Lagos <span data-clock>--:--</span></span>
+  </div>
+</header>

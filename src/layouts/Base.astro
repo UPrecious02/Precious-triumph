@@ -1,0 +1,55 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Home lays the header over the hero instead of above it. */
+  overlayHeader?: boolean;
+}
+const { title, description = site.tagline, overlayHeader = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · Web developer in Lagos`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0c0c" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/img/logo.png" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    {!overlayHeader && <Header showName />}
+    <main>
+      <slot />
+    </main>
+    <Contact />
+    <Footer />
+    <Nav />
+    <script>
+      import '../scripts/app.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import '../../styles/work.css';
+
+const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const filters = ['All', 'Webflow', 'WordPress', 'Wix', 'Shopify'];
+---
+
+<Base title="All work" description="Ten web projects by Precious Triumph across Webflow, WordPress, Wix and Shopify.">
+  <section class="index" data-light data-filter>
+    <div class="spot" aria-hidden="true" style="--r:620px;--a:.08"></div>
+    <div class="wrap index__head">
+      <div class="section__head">
+        <h1 class="index__title" data-reveal>All work.</h1>
+        <p class="muted index__lede" data-reveal style="--i:1">Ten projects I can show in public. Pick a platform, or scroll the lot.</p>
+      </div>
+      <div class="index__bar" data-reveal style="--i:2">
+        <div class="rail index__filters" role="group" aria-label="Filter by platform">
+          {filters.map((f, i) => <button class="pill" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter-value={f}>{f}</button>)}
+        </div>
+        <p class="mono mono--sm" aria-live="polite" data-filter-count>{projects.length} projects</p>
+      </div>
+    </div>
+
+    <div class="wrap index__grid">
+      {
+        projects.map((p, i) => (
+          <a class="tile" href={`/work/${p.id}/`} data-filter-item={p.data.filter ?? ''} data-reveal style={`--i:${i % 2}`}>
+            <span class="tile__img">
+              <img src={`/img/work/${p.id}-cover.jpg`} alt={`${p.data.title} website`} width="1600" height="1000" loading={i < 2 ? 'eager' : 'lazy'} transition:name={`cover-${p.id}`} />
+            </span>
+            <span class="tile__row">
+              <span class="display tile__name">{p.data.title}</span>
+              <span class="mono mono--sm">{p.data.kind} · {p.data.platform}</span>
+            </span>
+            <span class="muted tile__line">{p.data.line}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

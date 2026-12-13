@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { timeline, now, onRepeat } from '../data/site';
+import '../styles/about.css';
+
+const strip = ['2467', '2461', '2463', '2464', '2465', '2468'];
+// Two passes so the film strip loops without a seam.
+const frames = [...strip, ...strip];
+---
+
+<Base title="About" description="Precious Triumph is a web developer in Lagos who has been building sites since 2019.">
+  <section class="intro" data-light>
+    <div class="spot" aria-hidden="true" style="--r:620px;--a:.09"></div>
+    <div class="wrap intro__inner">
+      <div class="intro__copy">
+        <h1 class="intro__title keep-case" data-reveal>I'm Precious.</h1>
+        <p class="serif intro__lede" data-reveal style="--i:1">A web developer in Lagos who has been building sites since 2019 and hasn't really stopped.</p>
+        <div class="intro__bio" data-reveal style="--i:2">
+          <p>More than fifty sites so far, for prop trading firms, clinics, online stores and SaaS teams. I work across WordPress, Webflow, Wix and Shopify, and lately in Next.js too.</p>
+          <p>I studied Computer Engineering at Ekiti State University and I teach WordPress on the side. PT Digital Studio is me and a UI/UX designer: they draw it, I build it.</p>
+        </div>
+      </div>
+      <img class="intro__photo" src="/img/me/about.jpg" alt="Precious Triumph" width="960" height="1200" data-reveal style="--i:1" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap section__pad short">
+      <h2 data-reveal>The short version</h2>
+      <ol class="timeline" role="list">
+        {
+          timeline.map((t, i) => (
+            <li data-reveal style={`--i:${i % 3}`}>
+              <span class="mono">{t.when}</span>
+              <span>
+                <strong>{t.title}</strong>
+                <span class="muted">{t.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section film" aria-label="Photos of Precious">
+    <div class="film__window">
+      <div class="film__strip">
+        {frames.map((n, i) => <img src={`/img/me/strip-${n}.jpg`} alt="" width="480" height="720" loading="lazy" aria-hidden={i >= strip.length ? 'true' : undefined} />)}
+      </div>
+      <div class="film__shade" aria-hidden="true"></div>
+    </div>
+    <div class="film__caption">
+      <h2 data-reveal>Off the clock</h2>
+      <p class="mono mono--sm" data-reveal style="--i:1">Hover a photo to bring it into colour</p>
+    </div>
+  </section>
+
+  <section class="section repeat">
+    <div class="wrap section__head repeat__head">
+      <h2 data-reveal>On repeat</h2>
+      <p class="mono mono--sm" data-reveal style="--i:1">What plays while I build</p>
+    </div>
+    <ul class="rail tracks" role="list">
+      {
+        onRepeat.map((t, i) => (
+          <li class="track" data-reveal style={`--i:${i % 4}`}>
+            <p class="mono mono--sm track__meta"><span>{String(i + 1).padStart(2, '0')}</span><span>{t.artist}</span></p>
+            <div class="track__player" data-spotify={t.id} data-title={`${t.song} by ${t.artist} on Spotify`}>{t.song}</div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="wrap section__pad">
+      <h2 class="now__title" data-reveal>Right now</h2>
+      <div class="now">
+        {
+          now.map((n, i) => (
+            <div data-reveal style={`--i:${i}`}>
+              <h3>{n.title}</h3>
+              <p class="muted">{n.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,69 @@
+---
+interface Item {
+  slug: string;
+  title: string;
+  kind: string;
+  platform: string;
+  line: string;
+  domain: string;
+  url: string;
+}
+interface Props {
+  items: Item[];
+  total: number;
+}
+const { items, total } = Astro.props;
+const first = items[0];
+---
+
+<section class="work" id="work" data-light data-work>
+  <div class="spot" aria-hidden="true" style="--r:520px;--a:.06"></div>
+  <div class="wrap section__pad">
+    <div class="section__head">
+      <h2 data-reveal>Selected work.</h2>
+      <a class="btn btn--ghost btn--mono work__all" href="/work/" data-reveal style="--i:1">All {total} projects</a>
+    </div>
+
+    <div class="work__grid">
+      <ul class="work__list" role="list" data-work-list>
+        {
+          items.map((p, i) => (
+            <li>
+              <button
+                class="pick"
+                type="button"
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                data-line={p.line}
+                data-tag={p.platform}
+                data-url={p.url}
+                data-domain={p.domain}
+                data-href={`/work/${p.slug}/`}
+              >
+                <span class="pick__name"><i class="pick__dot" aria-hidden="true" />{p.title}</span>
+                <span class="mono mono--sm pick__tag">{p.kind} · {p.platform}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="work__stage">
+        <div class="stack" data-stack>
+          {
+            items.map((p, i) => (
+              <div class="card" data-pos={i}>
+                <img src={`/img/work/${p.slug}-cover.jpg`} alt={`${p.title} website on desktop and mobile`} width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} />
+              </div>
+            ))
+          }
+        </div>
+        <p class="mono mono--sm work__tag" data-work-tag>{first.platform}</p>
+        <p class="work__line" data-work-line>{first.line}</p>
+        <div class="work__links">
+          <a class="link" href={`/work/${first.slug}/`} data-work-case>Read the case study</a>
+          <a class="link" href={first.url} data-work-site>{first.domain}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

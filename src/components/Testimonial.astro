@@ -1,0 +1,49 @@
+---
+import { testimonial as t } from '../data/site';
+const stamp = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+---
+
+<section class="section client" id="client" data-light data-player data-state="ringing">
+  <div class="spot" aria-hidden="true" style="--r:340px;--a:.12"></div>
+  <div class="wrap section__pad client__inner">
+    <p class="mono" data-reveal>A client, in her own words</p>
+
+    <div class="phone" data-reveal style="--i:1">
+      <video src={t.video} poster={t.poster} playsinline preload="metadata" data-video></video>
+
+      <div class="phone__ring">
+        <div class="phone__who">
+          <span class="mono mono--sm">Incoming video call</span>
+          <span class="display phone__name">{t.name}</span>
+          <span>{t.company}</span>
+        </div>
+        <div class="phone__answer">
+          <button class="phone__btn phone__btn--answer" type="button" data-answer aria-label={`Answer and play ${t.name}'s testimonial`}>
+            <i class="phone__pulse" aria-hidden="true" />
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg>
+          </button>
+          <span>Answer</span>
+        </div>
+      </div>
+
+      <div class="phone__live">
+        <span class="mono mono--sm phone__live-name">{t.name}</span>
+        <div class="phone__track"><i data-progress></i></div>
+        <button class="phone__btn phone__btn--end" type="button" data-end aria-label="End the video">End</button>
+      </div>
+    </div>
+
+    <blockquote class="display captions" aria-live="polite" data-reveal style="--i:2">
+      {t.lines.map((l) => <span class="caption" data-caption data-rest={l.rest ? 'true' : undefined}>{l.text}</span>)}
+    </blockquote>
+
+    <div class="ticks" role="group" aria-label="Jump to a moment" data-reveal style="--i:3">
+      {t.lines.map((l) => <button class="pill tick mono mono--sm" type="button" aria-pressed="false" data-at={l.at} aria-label={`Jump to ${stamp(l.at)}`}>{stamp(l.at)}</button>)}
+    </div>
+
+    <div class="client__credit" data-reveal style="--i:3">
+      <p class="muted">{t.name}, {t.company} · {t.length}</p>
+      <a class="link" href={t.caseStudy}>See what I built for her</a>
+    </div>
+  </div>
+</section>

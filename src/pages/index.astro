@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Roles from '../components/Roles.astro';
+import SelectedWork from '../components/SelectedWork.astro';
+import Testimonial from '../components/Testimonial.astro';
+import Explore from '../components/Explore.astro';
+import '../styles/home.css';
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured).map((p) => ({ slug: p.id, ...p.data }));
+---
+
+<Base overlayHeader>
+  <Hero />
+  <Roles />
+  <SelectedWork items={featured} total={all.length} />
+  <Testimonial />
+  <Explore />
+</Base>

@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section" id="contact" data-light>
+  <div class="contact__grid" aria-hidden="true"></div>
+  <div class="contact__lit" aria-hidden="true"></div>
+  <div class="contact__fade" aria-hidden="true"></div>
+  <div class="wrap contact__inner">
+    <h2 class="contact__title" data-reveal>Tell me what you're building.</h2>
+    <div class="contact__actions" data-reveal style="--i:1">
+      <a class="btn btn--solid contact__email" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="btn btn--ghost" href={site.whatsapp}>WhatsApp</a>
+    </div>
+    <div class="contact__social" data-reveal style="--i:2">
+      {site.social.map((s) => <a class="link" href={s.href}>{s.label}</a>)}
+    </div>
+  </div>
+</section>
