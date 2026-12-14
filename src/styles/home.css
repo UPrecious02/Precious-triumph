@@ -847,7 +847,7 @@ figure.hero__card[data-reveal] {
     padding: 16px 10px;
     white-space: nowrap;
   }
-  .hero__card {
+  figure.hero__card[data-reveal] {
     flex: none;
     width: 300px;
     max-width: 100%;
