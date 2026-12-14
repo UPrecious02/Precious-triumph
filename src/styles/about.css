@@ -1,48 +1,130 @@
+/* ------------------------------------------------------------------
+   Intro: grain and a slow glow behind the heading
+------------------------------------------------------------------- */
+.intro__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.intro__glow {
+  position: absolute;
+  right: 4%;
+  top: 12%;
+  width: 820px;
+  height: 820px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(245, 245, 243, 0.17), rgba(245, 245, 243, 0.06) 45%, rgba(245, 245, 243, 0));
+  animation: float 26s ease-in-out infinite alternate;
+}
+.intro__grain {
+  position: absolute;
+  inset: 0;
+  background: url(/img/grain.png) 0 0 / 240px 240px;
+}
+.intro__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--ink) 4%, rgba(12, 12, 12, 0) 30%);
+}
+@keyframes float {
+  to {
+    transform: translate(-90px, 60px);
+  }
+}
 .intro__inner {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: center;
+  justify-content: space-between;
   gap: 48px clamp(32px, 6vw, 96px);
-  padding-top: clamp(32px, 5vw, 72px);
-  padding-bottom: var(--section);
+  padding-top: calc(92px + clamp(36px, 5.5vw, 84px)); /* clears the header laid over the section */
+  padding-bottom: clamp(64px, 8vw, 116px);
 }
 .intro__copy {
   flex: 3 1 480px;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: clamp(24px, 2.6vw, 36px);
 }
 .intro__title {
-  font-size: clamp(40px, 6vw, 92px);
-  line-height: 0.92;
+  font-size: clamp(30px, 3.3vw, 50px);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 .intro__lede {
-  max-width: 26ch;
-  font-size: clamp(24px, 3vw, 40px);
+  font-size: clamp(25px, 2.9vw, 38px);
   line-height: 1.15;
   text-wrap: balance;
 }
-.intro__bio {
-  max-width: 58ch;
+.figures {
+  display: flex;
+  max-width: 620px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.figures > div {
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  font-weight: 300;
-  font-size: 18px;
-  color: #dcdcd8;
+  gap: 8px;
+  padding: 20px 20px 20px 0;
 }
-.intro__photo {
+.figures > div + div {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+.figures dd {
+  margin: 0;
+  font-family: var(--f-ui);
+  font-stretch: normal;
+  font-size: clamp(26px, 3vw, 44px);
+  letter-spacing: -0.03em;
+}
+.intro__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* Portrait: a thin outline sits askew behind it and squares up on hover. */
+.portrait {
+  position: relative;
   flex: 1 1 300px;
   min-width: 0;
   max-width: 420px;
+}
+.portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1.5px rgba(245, 245, 243, 0.45);
+  transform: rotate(-4deg);
+  transition: transform 0.6s var(--spring);
+  pointer-events: none;
+}
+.portrait img {
+  position: relative;
+  width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 16px;
+  transform: rotate(2deg);
+  transition: transform 0.6s var(--spring);
+}
+.portrait:hover::before,
+.portrait:hover img {
+  transform: none;
 }
 
+/* ------------------------------------------------------------------
+   The short version: a row opens under the cursor and the rest step back.
+   On touch screens app.js keeps one row open (.is-on) and a tap moves it.
+------------------------------------------------------------------- */
 .short {
   display: flex;
   flex-wrap: wrap;
@@ -59,99 +141,318 @@
   padding: 0;
   list-style: none;
 }
-.timeline li {
+.tl {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr);
   gap: 8px 24px;
   padding: 18px 0;
   border-top: 1px solid var(--line);
+  transition: padding 0.5s var(--spring), opacity 0.35s ease-out;
 }
-.timeline .mono {
+.tl:focus-visible {
+  outline-offset: -2px;
+}
+.tl .mono {
   padding-top: 6px;
 }
-.timeline strong {
+.tl strong {
   display: block;
   font-family: var(--f-ui);
   font-weight: 600;
   font-size: 24px;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  transition: font-size 0.5s var(--spring);
 }
-.timeline .muted {
+.tl .muted {
   display: block;
   margin-top: 4px;
   font-size: 16px;
 }
-
-/* Film strip of photos, drifting, dark at the edges */
-.film {
-  padding: clamp(48px, 6vw, 80px) 0;
+.tl__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s var(--spring), opacity 0.3s ease-out;
 }
-.film__window {
-  position: relative;
+.tl__more > span {
+  min-height: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
-.film__strip {
-  position: relative;
-  display: flex;
-  width: max-content;
-  padding: 36px 0;
-  background: var(--surface);
-  animation: film 70s linear infinite;
+.tl__more > span > span {
+  display: block;
+  max-width: 56ch;
+  padding-top: 12px;
+  color: #c8c8c4;
+  font-size: 16px;
+  line-height: 1.55;
 }
-.film__strip::before,
-.film__strip::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 12px;
-  background: linear-gradient(90deg, var(--ink) 14px, transparent 14px) 8px 0 / 29px 100%;
+.tl.is-on {
+  padding: 28px 0;
 }
-.film__strip::before {
-  top: 12px;
+.tl.is-on strong {
+  font-size: 32px;
 }
-.film__strip::after {
-  bottom: 12px;
+.tl.is-on .tl__more {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
-.film__strip:hover {
-  animation-play-state: paused;
-}
-.film__strip img {
-  flex-shrink: 0;
-  width: 214px;
-  height: 320px;
-  margin-right: 18px;
-  object-fit: cover;
-  border-radius: 6px;
-  filter: brightness(0.8) saturate(0.7);
-  transition: filter 0.4s ease-out, transform 0.6s var(--spring);
-}
-.film__strip img:hover {
-  filter: none;
-  transform: scale(1.03);
-}
-.film__shade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to right, rgba(12, 12, 12, 0.78), rgba(12, 12, 12, 0) 38%, rgba(12, 12, 12, 0) 62%, rgba(12, 12, 12, 0.78));
-}
-@keyframes film {
-  to {
-    transform: translateX(-50%);
+@media (hover: hover) {
+  .tl {
+    cursor: default;
+  }
+  .tl:hover,
+  .timeline:not(:has(.tl:hover)) .tl:focus {
+    padding: 28px 0;
+  }
+  .tl:hover strong,
+  .timeline:not(:has(.tl:hover)) .tl:focus strong {
+    font-size: 32px;
+  }
+  .tl:hover .tl__more,
+  .timeline:not(:has(.tl:hover)) .tl:focus .tl__more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .timeline:has(.tl:hover) .tl:not(:hover),
+  .timeline:not(:has(.tl:hover)):has(.tl:focus) .tl:not(:focus) {
+    padding: 10px 0;
+    opacity: 0.45;
+  }
+  .timeline:has(.tl:hover) .tl:not(:hover) strong,
+  .timeline:not(:has(.tl:hover)):has(.tl:focus) .tl:not(:focus) strong {
+    font-size: 18px;
   }
 }
-.film__caption {
+
+/* ------------------------------------------------------------------
+   In pictures.
+   Wide screens: three rows of photos drift past, the middle row the other
+   way. They sit half in the dark until the cursor reaches one; a click opens
+   it large. Phones: a deck of prints to swipe (see the media query below).
+------------------------------------------------------------------- */
+.pics {
+  padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 120px);
+  overflow: hidden;
+}
+.pics__head {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 40px;
-  padding: 0 20px;
-  text-align: center;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.pics__foot {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  min-height: 18px;
+}
+.pics__foot b {
+  font-weight: 500;
+  color: var(--text);
+}
+.pics__hint,
+.lightbox {
+  display: none;
+}
+.pic {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface-2);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.pic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+@media (min-width: 761px) {
+  .reel {
+    position: relative;
+    margin: clamp(36px, 4vw, 56px) 0 clamp(20px, 2vw, 28px);
+  }
+  .reel:focus-visible {
+    outline-offset: -2px;
+  }
+  .reel__ring {
+    /* --L is the length of one full pass. Row one holds six photos, the others five. */
+    --L: calc(max(100vw, 1200px) * 1.3);
+    --g: 28px;
+    --w1: calc(var(--L) / 6 - var(--g));
+    --w2: calc(var(--L) / 5 - var(--g));
+    --h1: calc(var(--w1) * 1.25);
+    --h2: calc(var(--w2) * 1.1);
+    position: relative;
+    height: calc(var(--h1) + var(--h2) * 2 + var(--g) * 2 + 24px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+  .pic {
+    --dim: 0.5;
+    position: absolute;
+    left: 100%;
+    top: var(--row, 12px);
+    width: var(--w, 240px);
+    height: var(--h, 300px);
+    cursor: zoom-in;
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--line);
+    animation: pass var(--dur, 100s) linear infinite;
+    animation-delay: calc(var(--d, 0) * var(--dur, 100s) * -1);
+    transition: scale 0.6s var(--spring);
+  }
+  .pic::after {
+    transition: opacity 0.5s ease-out;
+  }
+  @keyframes pass {
+    to {
+      translate: calc(var(--L) * -1) 0;
+    }
+  }
+  .pic:nth-child(3n + 1) {
+    --row: 12px;
+    --w: var(--w1);
+    --h: var(--h1);
+    --dur: 110s;
+  }
+  .pic:nth-child(3n + 2) {
+    --row: calc(12px + var(--h1) + var(--g));
+    --w: var(--w2);
+    --h: var(--h2);
+    --dur: 130s;
+    animation-direction: reverse;
+  }
+  .pic:nth-child(3n) {
+    --row: calc(12px + var(--h1) + var(--h2) + var(--g) * 2);
+    --w: var(--w2);
+    --h: var(--h2);
+    --dur: 120s;
+  }
+  /* --d is where along its row each photo starts (0 to 1). */
+  .pic:nth-child(1) { --d: 0; }
+  .pic:nth-child(4) { --d: 0.1667; }
+  .pic:nth-child(7) { --d: 0.3333; }
+  .pic:nth-child(10) { --d: 0.5; }
+  .pic:nth-child(13) { --d: 0.6667; }
+  .pic:nth-child(16) { --d: 0.8333; }
+  .pic:nth-child(2) { --d: 0.05; }
+  .pic:nth-child(5) { --d: 0.25; }
+  .pic:nth-child(8) { --d: 0.45; }
+  .pic:nth-child(11) { --d: 0.65; }
+  .pic:nth-child(14) { --d: 0.85; }
+  .pic:nth-child(3) { --d: 0.12; }
+  .pic:nth-child(6) { --d: 0.32; }
+  .pic:nth-child(9) { --d: 0.52; }
+  .pic:nth-child(12) { --d: 0.72; }
+  .pic:nth-child(15) { --d: 0.92; }
+  .pic:hover,
+  .pic.is-open {
+    --dim: 0;
+  }
+  .pic:hover {
+    z-index: 20;
+    scale: 1.05;
+  }
+  .reel:hover .pic,
+  .reel:has(.lightbox[data-on='true']) .pic {
+    animation-play-state: paused;
+  }
+  .lightbox {
+    position: fixed; /* fills the screen, over the floating nav */
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(12, 12, 12, 0.84);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    cursor: zoom-out;
+    transition: opacity 0.35s ease-out, visibility 0s 0.35s;
+  }
+  .lightbox[data-on='true'] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .lightbox img {
+    width: auto;
+    height: min(calc(100% - 72px), 900px);
+    max-width: calc(100% - 140px);
+    object-fit: contain;
+    border-radius: 18px;
+    transform: scale(0.94);
+    transition: transform 0.5s var(--spring);
+  }
+  .lightbox[data-on='true'] img {
+    transform: none;
+  }
+  .lightbox button {
+    position: absolute;
+    top: 20px;
+    right: var(--px);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+    color: var(--text);
+    cursor: pointer;
+  }
+}
+@media (max-width: 760px) {
+  .reel {
+    position: relative;
+    width: min(66vw, 290px);
+    aspect-ratio: 9 / 16;
+    margin: 34px auto 26px;
+    touch-action: pan-y;
+  }
+  .reel__ring {
+    position: absolute;
+    inset: 0;
+  }
+  .pic {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    opacity: 0;
+    transform: translate(0, 26px) scale(0.86);
+    transition: transform 0.6s var(--spring), opacity 0.4s ease-out;
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--line);
+  }
+  .pic[data-pos='0'] { opacity: 1; transform: none; z-index: 5; --dim: 0; }
+  .pic[data-pos='1'] { opacity: 1; transform: translate(16px, 10px) rotate(5deg) scale(0.95); z-index: 4; --dim: 0.5; }
+  .pic[data-pos='2'] { opacity: 1; transform: translate(-15px, 18px) rotate(-6deg) scale(0.9); z-index: 3; --dim: 0.72; }
+  .pic[data-pos='3'] { opacity: 1; transform: translate(6px, 26px) rotate(2deg) scale(0.86); z-index: 2; --dim: 0.86; }
+  .pic.is-held {
+    transition: none;
+  }
+  .pic.is-gone {
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.8, 0.4), opacity 0.38s ease-in;
+    opacity: 0;
+  }
+  .pics__hint {
+    display: inline;
+  }
 }
 
 .repeat {
@@ -234,19 +535,55 @@
 }
 
 @media (max-width: 720px) {
-  .timeline li {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 8px 16px;
+  .intro__inner {
+    padding-top: calc(76px + 28px);
   }
-  .timeline strong {
-    font-size: 20px;
+  .intro__glow {
+    width: 520px;
+    height: 520px;
+    right: -30%;
+    top: 4%;
   }
-  .film__strip img {
-    width: 160px;
-    height: 240px;
-    margin-right: 12px;
+  .figures > div {
+    padding: 16px 10px 16px 0;
+  }
+  .figures > div + div {
+    padding-left: 12px;
+  }
+  .figures dt {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  /* The nav pill already carries "Start a project" on phones. */
+  .intro__start {
+    display: none;
+  }
+  .intro__cta .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .tl {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 8px 14px;
+  }
+  .tl.is-on strong {
+    font-size: 25px;
   }
   .track {
     flex-basis: 78%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro__glow {
+    animation: none;
+  }
+  /* No drifting: lay each row out where it would have started. */
+  .pic {
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 761px) {
+  .pic {
+    translate: calc(var(--d, 0) * var(--L) * -1) 0;
   }
 }

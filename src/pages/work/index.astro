@@ -26,9 +26,10 @@ const filters = ['All', 'Webflow', 'WordPress', 'Wix', 'Shopify'];
     <div class="wrap index__grid">
       {
         projects.map((p, i) => (
-          <a class="tile" href={`/work/${p.id}/`} data-filter-item={p.data.filter ?? ''} data-reveal style={`--i:${i % 2}`}>
-            <span class="tile__img">
-              <img src={`/img/work/${p.id}-cover.jpg`} alt={`${p.data.title} website`} width="1600" height="1000" loading={i < 2 ? 'eager' : 'lazy'} transition:name={`cover-${p.id}`} />
+          <a class="tile tilts" href={`/work/${p.id}/`} data-filter-item={p.data.filter ?? ''} data-reveal style={`--i:${i % 2}`}>
+            <span class="tile__img" data-tilt>
+              <span class="tile__clip"><img class="pan" src={`/img/work/${p.id}-cover.jpg`} alt={`${p.data.title} website`} width="1600" height="1000" loading={i < 2 ? 'eager' : 'lazy'} transition:name={`cover-${p.id}`} /></span>
+              <span class="over" aria-hidden="true"><span class="glare"></span></span>
             </span>
             <span class="tile__row">
               <span class="display tile__name">{p.data.title}</span>

@@ -1,40 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
-import { timeline, now, onRepeat } from '../data/site';
+import Header from '../components/Header.astro';
+import { timeline, now, onRepeat, aboutFacts, pictures } from '../data/site';
 import '../styles/about.css';
-
-const strip = ['2467', '2461', '2463', '2464', '2465', '2468'];
-// Two passes so the film strip loops without a seam.
-const frames = [...strip, ...strip];
 ---
 
-<Base title="About" description="Precious Triumph is a web developer in Lagos who has been building sites since 2019.">
+<Base title="About" description="Precious Triumph: engineer by training, web developer by trade. Building websites and web apps from Lagos for more than six years." overlayHeader>
   <section class="intro" data-light>
+    <div class="intro__bg" aria-hidden="true">
+      <div class="intro__glow"></div>
+      <div class="intro__grain"></div>
+      <div class="intro__fade"></div>
+    </div>
     <div class="spot" aria-hidden="true" style="--r:620px;--a:.09"></div>
+    <Header overlay />
     <div class="wrap intro__inner">
       <div class="intro__copy">
-        <h1 class="intro__title keep-case" data-reveal>I'm Precious.</h1>
-        <p class="serif intro__lede" data-reveal style="--i:1">A web developer in Lagos who has been building sites since 2019 and hasn't really stopped.</p>
-        <div class="intro__bio" data-reveal style="--i:2">
-          <p>More than fifty sites so far, for prop trading firms, clinics, online stores and SaaS teams. I work across WordPress, Webflow, Wix and Shopify, and lately in Next.js too.</p>
-          <p>I studied Computer Engineering at Ekiti State University and I teach WordPress on the side. PT Digital Studio is me and a UI/UX designer: they draw it, I build it.</p>
+        <h1 class="intro__title keep-case" data-reveal>Engineer by training.<br />Web developer<br />by trade.</h1>
+        <p class="serif intro__lede" data-reveal style="--i:1">I'm Precious Triumph.<br />I&nbsp;build websites and web apps.</p>
+        <dl class="figures" data-reveal style="--i:2">
+          {
+            aboutFacts.map((f) => (
+              <div>
+                <dd class="display">{f.value}</dd>
+                <dt class="mono mono--sm">{f.label}</dt>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="intro__cta" data-reveal style="--i:3">
+          <a class="btn btn--solid intro__start" href="#contact">Start a project</a>
+          <a class="btn btn--ghost" href="/work/">See the work</a>
         </div>
       </div>
-      <img class="intro__photo" src="/img/me/about.jpg" alt="Precious Triumph" width="960" height="1200" data-reveal style="--i:1" />
+      <div class="portrait" data-reveal style="--i:1">
+        <img src="/img/me/about.jpg" alt="Precious Triumph" width="960" height="1200" />
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap section__pad short">
       <h2 data-reveal>The short version</h2>
-      <ol class="timeline" role="list">
+      <ol class="timeline" role="list" data-timeline>
         {
-          timeline.map((t, i) => (
-            <li data-reveal style={`--i:${i % 3}`}>
+          timeline.map((t) => (
+            <li class="tl" tabindex="0">
               <span class="mono">{t.when}</span>
               <span>
                 <strong>{t.title}</strong>
                 <span class="muted">{t.text}</span>
+                <span class="tl__more"><span><span>{t.more}</span></span></span>
               </span>
             </li>
           ))
@@ -43,17 +59,29 @@ const frames = [...strip, ...strip];
     </div>
   </section>
 
-  <section class="section film" aria-label="Photos of Precious">
-    <div class="film__window">
-      <div class="film__strip">
-        {frames.map((n, i) => <img src={`/img/me/strip-${n}.jpg`} alt="" width="480" height="720" loading="lazy" aria-hidden={i >= strip.length ? 'true' : undefined} />)}
+  <section class="section pics" aria-label="Photos of Precious">
+    <div class="wrap pics__head">
+      <h2 data-reveal>In pictures</h2>
+      <p class="mono"><span data-pics-count>01</span> / {String(pictures.length).padStart(2, '0')}</p>
+    </div>
+    <div class="reel" data-pics tabindex="0" aria-roledescription="carousel" aria-label="Photos of Precious">
+      <div class="reel__ring" data-pics-ring>
+        {
+          pictures.map((p, i) => (
+            <figure class="pic" data-label={p.label} data-pos={i < 4 ? i : undefined}>
+              <img src={p.src} alt={p.alt} width="810" height="1440" loading="lazy" draggable="false" />
+            </figure>
+          ))
+        }
       </div>
-      <div class="film__shade" aria-hidden="true"></div>
+      <div class="lightbox" data-pics-box data-on="false">
+        <img src={pictures[0].src} alt="" />
+        <button type="button" aria-label="Close photo">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"></path></svg>
+        </button>
+      </div>
     </div>
-    <div class="film__caption">
-      <h2 data-reveal>Off the clock</h2>
-      <p class="mono mono--sm" data-reveal style="--i:1">Hover a photo to bring it into colour</p>
-    </div>
+    <p class="mono pics__foot"><b data-pics-caption>{pictures[0].label}</b><span class="pics__hint">· swipe</span></p>
   </section>
 
   <section class="section repeat">

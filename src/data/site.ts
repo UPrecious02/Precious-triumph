@@ -6,7 +6,7 @@ export const site = {
   coords: 'Lagos · 6°31′28″N 3°22′45″E',
   email: 'designstudio@precioustriumph.com',
   whatsapp: 'https://wa.me/2348107249858',
-  url: 'portfolio.precioustriumph.com',
+  url: 'precioustriumph.com',
   social: [
     { label: 'Upwork', href: 'https://www.upwork.com/freelancers/~0118bb0311feb8d4ba' },
     { label: 'Contra', href: 'https://contra.com/precious_triumph1/' },
@@ -31,12 +31,69 @@ export const roles = [
 ];
 
 export const timeline = [
-  { when: '2019', title: 'Started PT Digital Studio', text: 'Freelance web development, from Lagos.' },
-  { when: 'Apr 2024', title: 'Spirit of Hope Homecare', text: 'Lead web consultant and developer.' },
-  { when: 'Nov 2024', title: 'Trade Tech Solutions', text: 'Lead web and frontend developer. 50+ prop firm sites and a CRM.' },
-  { when: '2025', title: 'B.Eng. Computer Engineering', text: 'Ekiti State University.' },
-  { when: 'Oct 2026', title: 'CardsCo', text: 'Lead software engineer on a corporate greeting card platform.' },
-  { when: '2027', title: 'Travelling the world', text: 'Planned. The laptop comes too.' },
+  {
+    when: '2019',
+    title: 'Started learning web development',
+    text: 'Got my first job the same year. It paid $5.',
+    more: 'I started from nothing, took the first small job that came, and kept building. Humble beginnings. Everything since grew out of that year.',
+  },
+  {
+    when: '2023',
+    title: 'Learned to swim',
+    text: 'Trained professionally.',
+    more: 'Nothing to do with code, and that was the point. I went from not swimming at all to training properly in the pool.',
+  },
+  {
+    when: '2024',
+    title: 'Started PT Digital Studio',
+    text: 'Founder and Lead Developer. Still running it from Lagos.',
+    more: 'After years of freelancing under my own name, I gave the work a home. Websites and web apps for clients, built from Lagos.',
+  },
+  {
+    when: 'Nov 2024',
+    title: 'Trade Tech Solutions',
+    text: 'Lead web and frontend developer. 50+ prop firm sites and a CRM.',
+    more: 'My most successful run so far. Leading web and frontend, shipping prop firm sites back to back and building the CRM behind them.',
+  },
+  {
+    when: '2025',
+    title: 'B.Eng. Computer Engineering',
+    text: 'Ekiti State University.',
+    more: 'I was shipping client sites long before I graduated. The degree is where the engineer in “engineer by training” comes from.',
+  },
+  {
+    when: '2027',
+    title: 'Travelling the world',
+    text: 'Planned. The laptop comes too.',
+    more: 'The plan is to keep building for clients while seeing more of the world than my desk in Lagos.',
+  },
+];
+
+// The three figures under the About heading.
+export const aboutFacts = [
+  { value: '6+', label: 'Years building' },
+  { value: '100+', label: 'Sites shipped' },
+  { value: 'B.Eng.', label: 'Computer Engineering' },
+];
+
+// Photos for "In pictures" on the About page, in the order they appear.
+export const pictures = [
+  { src: '/img/me/pics/01.jpg', label: 'At the desk', alt: 'Precious at his desk at night, lit by the monitor' },
+  { src: '/img/me/pics/02.jpg', label: 'Out', alt: 'Precious at a restaurant table holding a drink' },
+  { src: '/img/me/pics/03.jpg', label: 'On the keys', alt: 'Precious playing a keyboard, seen from above' },
+  { src: '/img/me/pics/04.jpg', label: 'In the gym', alt: 'Mirror photo in a gym' },
+  { src: '/img/me/pics/05.jpg', label: 'Out', alt: 'Precious sitting by a bookshelf cleaning his glasses' },
+  { src: '/img/me/pics/06.jpg', label: 'At the desk', alt: "Precious at his desk holding a Rubik's cube" },
+  { src: '/img/me/pics/07.jpg', label: 'Off duty', alt: 'Black and white mirror photo' },
+  { src: '/img/me/pics/08.jpg', label: 'At the desk', alt: 'Desk with a monitor showing code, seen over the keyboard' },
+  { src: '/img/me/pics/09.jpg', label: 'Out', alt: 'Reflection in a window, in a shirt and tie' },
+  { src: '/img/me/pics/10.jpg', label: 'At the desk', alt: 'Precious behind a phone on a tripod' },
+  { src: '/img/me/pics/11.jpg', label: 'In the gym', alt: 'Mirror photo in a gym' },
+  { src: '/img/me/pics/12.jpg', label: 'At the desk', alt: 'Glasses in their case beside a keyboard' },
+  { src: '/img/me/pics/13.jpg', label: 'At the desk', alt: 'A phone on a tripod recording at the desk' },
+  { src: '/img/me/pics/14.jpg', label: 'In the gym', alt: 'Mirror photo in a gym' },
+  { src: '/img/me/pics/15.jpg', label: 'At the desk', alt: 'Monitor showing code under a wall poster' },
+  { src: '/img/me/pics/16.jpg', label: 'Off duty', alt: 'Hands making a heart shape' },
 ];
 
 export const now = [

@@ -45,22 +45,24 @@
 .tile[hidden] {
   display: none;
 }
+/* The hover is the shared guided glide (see global.css and initGlide). */
 .tile__img {
+  position: relative;
   display: block;
-  overflow: hidden;
   border-radius: 14px;
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--line);
+}
+.tile__clip {
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
 }
 .tile__img img {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  transition: transform 0.8s var(--spring);
-}
-.tile:hover .tile__img img {
-  transform: scale(1.03);
 }
 .tile:active .tile__img {
   scale: 0.99;

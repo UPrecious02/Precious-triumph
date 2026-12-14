@@ -34,33 +34,41 @@ const first = items[0];
                 type="button"
                 aria-pressed={i === 0 ? 'true' : 'false'}
                 data-line={p.line}
-                data-tag={p.platform}
+                data-tag={`${p.kind} · ${p.platform}`}
                 data-url={p.url}
                 data-domain={p.domain}
                 data-href={`/work/${p.slug}/`}
               >
-                <span class="pick__name"><i class="pick__dot" aria-hidden="true" />{p.title}</span>
+                <span class="pick__name"><i class="pick__dot" aria-hidden="true" /><span>{p.title}</span></span>
                 <span class="mono mono--sm pick__tag">{p.kind} · {p.platform}</span>
               </button>
             </li>
           ))
         }
+        <li class="work__more">
+          <a class="pick pick--all" href="/work/"><span class="pick__name">All {total} →</span></a>
+        </li>
       </ul>
 
       <div class="work__stage">
-        <div class="stack" data-stack>
-          {
-            items.map((p, i) => (
-              <div class="card" data-pos={i}>
-                <img src={`/img/work/${p.slug}-cover.jpg`} alt={`${p.title} website on desktop and mobile`} width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} />
-              </div>
-            ))
-          }
+        <div class="stack tilts" data-stack>
+          <div class="stack__hold" data-tilt>
+            <div class="stack__tilt">
+              {
+                items.map((p, i) => (
+                  <div class="card" data-pos={i}>
+                    <img class="pan" src={`/img/work/${p.slug}-cover.jpg`} alt={`${p.title} website on desktop and mobile`} width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} />
+                  </div>
+                ))
+              }
+              <div class="over" aria-hidden="true"><span class="glare"></span></div>
+            </div>
+          </div>
         </div>
-        <p class="mono mono--sm work__tag" data-work-tag>{first.platform}</p>
+        <p class="mono mono--sm work__tag" data-work-tag>{first.kind} · {first.platform}</p>
         <p class="work__line" data-work-line>{first.line}</p>
         <div class="work__links">
-          <a class="link" href={`/work/${first.slug}/`} data-work-case>Read the case study</a>
+          <a class="link" href={`/work/${first.slug}/`} data-work-case><span class="work__long">Read the case study</span><span class="work__short">Case study</span></a>
           <a class="link" href={first.url} data-work-site>{first.domain}</a>
         </div>
       </div>

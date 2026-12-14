@@ -302,7 +302,9 @@ figure.hero__card[data-reveal] {
 }
 
 /* ------------------------------------------------------------------
-   Selected work: a list of names and a stack of covers
+   Selected work: a plain list of names and a stack of covers.
+   Scrolling never changes the project. The visitor does, by resting on a
+   name or clicking it. Scroll only moves the covers a little (--p).
 ------------------------------------------------------------------ */
 .work__grid {
   display: flex;
@@ -310,6 +312,8 @@ figure.hero__card[data-reveal] {
   align-items: start;
   gap: 40px clamp(32px, 5vw, 72px);
 }
+/* Every row is the same height and never changes size, so nothing reflows.
+   Only the name scales, from --s (0 to 1), which initWork sets each frame. */
 .work__list {
   flex: 2 1 360px;
   min-width: 0;
@@ -319,56 +323,62 @@ figure.hero__card[data-reveal] {
   border-bottom: 1px solid var(--line);
 }
 .pick {
+  --s: 0;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   width: 100%;
-  min-height: 48px;
-  padding: 10px 0;
+  height: 62px;
+  padding: 0;
   border: 0;
   border-top: 1px solid var(--line);
   background: transparent;
+  color: inherit;
   text-align: left;
   cursor: pointer;
-  opacity: 0.45;
-  transition: opacity 0.25s ease-out;
+  -webkit-tap-highlight-color: transparent;
 }
-.pick:hover {
-  opacity: 0.8;
-}
-.pick[aria-pressed='true'] {
-  opacity: 1;
+.pick:focus-visible {
+  outline-offset: -2px;
 }
 .pick__name {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
   font-family: var(--f-ui);
   font-weight: 600;
   font-size: 20px;
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: -0.03em;
-  transition: font-size 0.45s var(--spring);
+  white-space: nowrap;
+  transform-origin: left center;
+  transform: scale(calc(1 + var(--s) * 0.65));
+  opacity: calc(0.42 + var(--s) * 0.58);
 }
 .pick[aria-pressed='true'] .pick__name {
-  font-size: clamp(30px, 3.4vw, 48px);
+  opacity: 1;
 }
 .pick__dot {
   flex-shrink: 0;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
+  margin-right: 0;
   border-radius: 50%;
   background: var(--accent);
   transform: scale(0);
-  transition: transform 0.45s var(--spring);
+  transition: transform 0.45s var(--spring), margin-right 0.45s var(--spring);
 }
 .pick[aria-pressed='true'] .pick__dot {
+  margin-right: 10px;
   transform: scale(1);
 }
+/* The small label steps aside as its name grows, so the two never collide.
+   The same label shows above the line on the right. */
 .pick__tag {
   flex-shrink: 0;
   text-align: right;
+  opacity: min(0.55, calc(1.45 - var(--s) * 1.9));
+  transform: translateX(calc(var(--s) * 14px));
 }
 .work__stage {
   flex: 3 1 520px;
@@ -377,18 +387,33 @@ figure.hero__card[data-reveal] {
   flex-direction: column;
   gap: 20px;
 }
+/* --p is how far the stack has travelled up the screen: 0 as it enters at the
+   bottom, 0.5 centred, 1 as it leaves at the top. It leans back on the way in,
+   sits flat in the middle and leans away on the way out. */
 .stack {
+  --p: 0.5;
+  --rad: 16px;
   position: relative;
   aspect-ratio: 16 / 10;
   max-width: 530px;
   margin: 8% 9% 0 0;
-  perspective: 1600px;
+  perspective: 1400px;
   touch-action: pan-y;
+}
+.stack__hold {
+  position: absolute;
+  inset: 0;
+}
+.stack__tilt {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc((0.5 - var(--p)) * 56px)) rotateX(calc((0.5 - var(--p)) * 18deg)) rotateZ(calc((var(--p) - 0.5) * 3deg))
+    scale(calc(1 - max(0.5 - var(--p), var(--p) - 0.5) * 0.1));
 }
 .card {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: var(--rad);
   overflow: hidden;
   background: var(--surface-2);
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--line);
@@ -396,12 +421,27 @@ figure.hero__card[data-reveal] {
   transform: translate(9%, -11%) rotate(6deg) scale(0.9);
   opacity: 0;
   z-index: 1;
-  transition: transform 0.65s var(--spring), opacity 0.4s ease-out, filter 0.4s ease-out, box-shadow 0.4s ease-out;
+  transition: transform 0.65s var(--spring), opacity 0.4s ease-out, filter 0.4s ease-out;
 }
 .card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* A band of light that crosses the front cover as you scroll. */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(112deg, transparent 40%, rgba(255, 255, 255, 0.13) 50%, transparent 60%) no-repeat;
+  background-size: 300% 100%;
+  background-position: calc(100% - var(--p) * 100%) 0;
+  transition: opacity 0.4s ease-out;
+}
+.card[data-pos='0']::after {
+  opacity: 1;
 }
 .card[data-pos='0'] {
   transform: none;
@@ -420,26 +460,9 @@ figure.hero__card[data-reveal] {
   filter: brightness(0.3);
   z-index: 4;
 }
-/* Hover opens the front cover like a book. Pointer devices only. */
-@media (hover: hover) {
-  .stack:hover .card[data-pos='0'] {
-    transform: rotateY(-34deg);
-    box-shadow: 30px 30px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--line);
-  }
-  .stack:hover .card[data-pos='1'] {
-    transform: none;
-    filter: brightness(0.9);
-  }
-  .stack:hover .card[data-pos='2'] {
-    transform: translate(4%, -5%) rotate(2.5deg) scale(0.96);
-    filter: brightness(0.5);
-  }
-}
-.work__tag {
-  display: none;
-}
 .work__line {
   max-width: 44ch;
+  min-height: 2.8em; /* two lines, so a shorter line doesn't move the layout */
   font-size: 19px;
   line-height: 1.4;
 }
@@ -458,6 +481,11 @@ figure.hero__card[data-reveal] {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
+}
+/* Phones only: a shorter link label, and "all projects" as the last chip. */
+.work__short,
+.work__more {
+  display: none;
 }
 
 /* ------------------------------------------------------------------
@@ -851,7 +879,11 @@ figure.hero__card[data-reveal] {
   /* The list of names becomes one row of chips that scrolls sideways. */
   .work__grid {
     flex-direction: column;
-    gap: 22px;
+    flex-wrap: nowrap; /* wrapping let the chip row grow wider than the screen */
+    gap: 20px;
+  }
+  .work__all {
+    display: none;
   }
   .work__list {
     flex: none;
@@ -875,14 +907,17 @@ figure.hero__card[data-reveal] {
     flex-shrink: 0;
     scroll-snap-align: start;
   }
+  .work__more {
+    display: block;
+  }
   .pick {
     width: auto;
-    min-height: 46px;
-    padding: 10px 16px;
+    height: 46px;
+    padding: 0 16px;
     border: 1px solid #2e2e2e;
     border-radius: 999px;
     color: var(--muted);
-    opacity: 1;
+    text-decoration: none;
     transition: background-color 0.25s ease-out, color 0.25s ease-out, border-color 0.25s ease-out, transform 0.16s var(--spring);
   }
   .pick:active {
@@ -893,11 +928,11 @@ figure.hero__card[data-reveal] {
     border-color: var(--text);
     color: var(--ink);
   }
-  .pick__name,
-  .pick[aria-pressed='true'] .pick__name {
+  .pick__name {
     font-size: 16px;
     letter-spacing: -0.02em;
-    white-space: nowrap;
+    transform: none;
+    opacity: 1;
   }
   .pick__dot,
   .pick__tag {
@@ -906,18 +941,26 @@ figure.hero__card[data-reveal] {
   .work__stage {
     flex: none;
     width: 100%;
+    gap: 14px;
   }
   .stack {
+    --rad: 12px;
     margin: 7% 8% 0 0;
-  }
-  .card {
-    border-radius: 12px;
-  }
-  .work__tag {
-    display: block;
   }
   .work__line {
     font-size: 17px;
+  }
+  .work__long {
+    display: none;
+  }
+  .work__short {
+    display: inline;
+  }
+  .work__links {
+    flex-wrap: nowrap;
+    gap: 20px;
+    font-size: 15px;
+    white-space: nowrap;
   }
 
   .client__inner {

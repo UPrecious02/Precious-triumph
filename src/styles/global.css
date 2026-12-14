@@ -259,6 +259,50 @@ p {
 }
 
 /* ------------------------------------------------------------------
+   Project images: a guided glide. Nothing new appears on hover. The frame
+   stays put, the picture eases a little closer and drifts so the part under
+   the cursor comes toward the middle, with a warm light under the cursor.
+   Markup: .tilts > [data-tilt] > img.pan + .over > .glare
+   app.js (initGlide) sets --on (0 to 1), --px / --py (%) and --lx / --ly.
+------------------------------------------------------------------- */
+[data-tilt] {
+  transform: scale(calc(1 + var(--on, 0) * 0.012));
+}
+.pan {
+  transform: scale(calc(1 + var(--on, 0) * 0.09)) translate(calc(var(--px, 0) * 1%), calc(var(--py, 0) * 1%));
+}
+.over {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  border-radius: var(--rad, 14px);
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 0 80px -16px rgba(255, 182, 39, calc(var(--on, 0) * 0.2));
+}
+.glare {
+  position: absolute;
+  inset: 0;
+  opacity: var(--on, 0);
+  background: radial-gradient(55% 75% at calc(var(--lx, 50) * 1%) calc(var(--ly, 50) * 1%), rgba(255, 206, 140, 0.15), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* ------------------------------------------------------------------
+   Headings that breathe: app.js (initBreathe) wraps each letter in .ch and
+   sets --g (0 to 1) from how close the cursor is.
+------------------------------------------------------------------- */
+.ch {
+  display: inline-block;
+  transform: scale(calc(1 + var(--g, 0) * 0.13)) translateY(calc(var(--g, 0) * -0.03em));
+  transform-origin: 50% 85%;
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
    Reveal on scroll: rise, sharpen, settle. Only runs when JS is on.
 ------------------------------------------------------------------ */
 .js [data-reveal] {
