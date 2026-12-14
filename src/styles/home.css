@@ -837,15 +837,7 @@ figure.hero__card[data-reveal] {
     max-width: 100%;
   }
   .hero__cta {
-    align-self: stretch;
-    flex-wrap: nowrap;
-    gap: 10px;
-  }
-  .hero__cta .btn {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 16px 10px;
-    white-space: nowrap;
+    justify-content: center;
   }
   figure.hero__card[data-reveal] {
     flex: none;
