@@ -837,6 +837,7 @@ figure.hero__card[data-reveal] {
     max-width: 100%;
   }
   .hero__cta {
+    align-self: center;
     justify-content: center;
   }
   .hero__cta .btn--ghost {

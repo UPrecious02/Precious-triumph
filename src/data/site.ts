@@ -11,6 +11,7 @@ export const site = {
     { label: 'Upwork', href: 'https://www.upwork.com/freelancers/~0118bb0311feb8d4ba' },
     { label: 'Contra', href: 'https://contra.com/precious_triumph1/' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/precious-triumph' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@onedarkdude_' },
   ],
   // The PT Digital Studio page is not designed yet. Point this at it when it exists.
   studioHref: '#',
@@ -100,7 +101,7 @@ export const now = [
   { title: 'Teaching', text: 'WordPress development, to people starting out.' },
   { title: 'Learning', text: 'Flutter for mobile apps, DevOps and content creation.' },
   { title: 'Building', text: 'Next.js front ends and a CRM, alongside client sites.' },
-  { title: 'Posting', text: 'On TikTok. [Your handle]' },
+  { title: 'Posting', text: 'On TikTok, as @onedarkdude_.' },
 ];
 
 // Spotify track ids. The embed shows the cover, title and a play button.

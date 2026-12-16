@@ -64,3 +64,8 @@ A project is one Markdown file in `src/content/work`. The file name is the URL s
 - Make targeted edits. Do not rewrite a whole CSS or JS block for a small change.
 - Phones first: check every change at 390px wide.
 - Copy is short and direct. No filler, no hype.
+
+## Home hero
+
+- Buttons: desktop shows "See my work" and "Start a project". At 720px and below only "See my work" shows, centred at its natural width; "Start a project" is hidden with `.hero__cta .btn--ghost { display: none; }`.
+- The mobile card rule must use the selector `figure.hero__card[data-reveal]`, the same as the desktop rule. A weaker selector lets the desktop `flex: 0 1 380px` become the card's height on phones and clips it.
