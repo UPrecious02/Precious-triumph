@@ -839,6 +839,9 @@ figure.hero__card[data-reveal] {
   .hero__cta {
     justify-content: center;
   }
+  .hero__cta .btn--ghost {
+    display: none;
+  }
   figure.hero__card[data-reveal] {
     flex: none;
     width: 300px;
